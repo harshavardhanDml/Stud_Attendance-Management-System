@@ -1,0 +1,551 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.report-page {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Sidebar */
+
+.report-page .sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    background: #0f172a;
+    color: white;
+    padding: 25px;
+}
+
+.report-page .sidebar h2 {
+    font-size: 30px;
+    color: #60a5fa;
+    margin-bottom: 5px;
+}
+
+.report-page .sidebar p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.report-page .sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.report-page .sidebar a:hover,
+.report-page .sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* Dashboard */
+
+.report-page .dashboard {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.report-page .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.report-page .page-heading h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.report-page .page-heading p,
+.report-page .muted {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.report-page .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.report-page button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.report-page button:hover {
+    filter: brightness(0.9);
+}
+
+.report-page .secondary {
+    background: #475569;
+}
+
+/* Statistics */
+
+.report-page .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.report-page .stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 4px 15px #00000008;
+    transition: 0.3s;
+}
+
+.report-page .stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.report-page .stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+.report-page .stat-card h1 {
+    font-size: 34px;
+    margin: 12px 0 0;
+}
+
+.report-page .green {
+    border-left-color: #16a34a;
+}
+
+.report-page .green h1 {
+    color: #16a34a;
+}
+
+.report-page .purple {
+    border-left-color: #9333ea;
+}
+
+.report-page .purple h1 {
+    color: #9333ea;
+}
+
+.report-page .red {
+    border-left-color: #dc2626;
+}
+
+.report-page .red h1 {
+    color: #dc2626;
+}
+
+/* Panels and filters */
+
+.report-page .panel {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.report-page .panel h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.report-page .toolbar {
+    display: flex;
+    gap: 15px;
+}
+
+.report-page input,
+.report-page select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    min-width: 0;
+}
+
+.report-page input {
+    flex: 2;
+}
+
+.report-page select {
+    flex: 1;
+}
+
+.report-page input:focus,
+.report-page select:focus {
+    outline: 2px solid #60a5fa;
+}
+
+/* Charts */
+
+.report-page .charts {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+}
+
+.report-page .charts .panel {
+    min-width: 0;
+}
+
+/* Circular chart */
+
+.report-page .donut {
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    background: #e2e8f0;
+    border-radius: 50%;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: appear 0.5s ease;
+}
+
+.report-page .donut-center {
+    width: 72%;
+    height: 72%;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.report-page .donut-center strong {
+    font-size: 32px;
+}
+
+.report-page .donut-center span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.report-page .legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.report-page .present-text {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.report-page .absent-text {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Bar chart */
+
+.report-page .bar-chart {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 10px;
+    height: 230px;
+    margin-top: 25px;
+    color: #64748b;
+}
+
+.report-page .chart-item {
+    flex: 1;
+    min-width: 0;
+    max-width: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.report-page .bar-track {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    background: #f1f5f9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.report-page .chart-bar {
+    width: 100%;
+    background: linear-gradient(#60a5fa, #2563eb);
+    padding: 0;
+    border-radius: 8px 8px 0 0;
+    transform-origin: bottom;
+    animation: growBar 0.6s ease;
+}
+
+.report-page .chart-bar:hover {
+    background: #1d4ed8;
+}
+
+.report-page .bar-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.report-page .bar-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Attendance shortage alerts */
+
+.report-page .shortage-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 16px;
+    background: #fff7f7;
+    border: 1px solid #fee2e2;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.report-page .shortage-item .percentage-track {
+    grid-column: 1 / -1;
+}
+
+/* Percentage bars */
+
+.report-page .percentage-track {
+    background: #e2e8f0;
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+    min-width: 70px;
+}
+
+.report-page .percentage-fill {
+    height: 100%;
+    border-radius: 10px;
+    animation: appear 0.5s ease;
+}
+
+.report-page .good-fill {
+    background: #16a34a;
+}
+
+.report-page .low-fill {
+    background: #ef4444;
+}
+
+/* Report table */
+
+.report-page .table-wrap {
+    overflow-x: auto;
+}
+
+.report-page table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.report-page th {
+    background: #f1f5f9;
+    color: #475569;
+    text-align: left;
+    padding: 15px;
+}
+
+.report-page td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.report-page tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Status badges */
+
+.report-page .badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.report-page .good {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.report-page .low {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.report-page .neutral {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Animations */
+
+@keyframes growBar {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .report-page *,
+    .report-page *::before,
+    .report-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+
+    .report-page .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-page .charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .report-page .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .report-page .sidebar a {
+        display: inline-block;
+    }
+
+    .report-page .sidebar p {
+        margin-bottom: 10px;
+    }
+
+    .report-page .dashboard {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .report-page .page-heading {
+        flex-wrap: wrap;
+    }
+
+    .report-page .toolbar {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .report-page .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .report-page .panel {
+        padding: 15px;
+    }
+}
+
+/* Print report */
+
+@media print {
+
+    .report-page .sidebar,
+    .report-page .actions,
+    .report-page .toolbar {
+        display: none;
+    }
+
+    .report-page .dashboard {
+        margin: 0;
+        padding: 0;
+    }
+
+    .report-page .panel {
+        box-shadow: none;
+    }
+
+    .report-page .table-wrap {
+        overflow: visible;
+    }
+
+    .report-page table {
+        min-width: 0;
+    }
+
+    .report-page th,
+    .report-page td {
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    .report-page .stat-card,
+    .report-page .charts .panel {
+        break-inside: avoid;
+    }
+
+    .report-page {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

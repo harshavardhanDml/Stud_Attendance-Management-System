@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendify - Reports and Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="report.css">
+</head>
+
+<body class="report-page">
+
+    <aside class="sidebar">
+        <h2>Attendify</h2>
+        <p>Attendance Management</p>
+
+        <a href="index.html">Dashboard</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="report.html" class="active">Reports</a>
+    </aside>
+
+    <main class="dashboard">
+
+        <div class="page-heading">
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p>Monitor student attendance and performance.</p>
+            </div>
+
+            <div class="actions">
+                <button onclick="exportCSV()">Download CSV</button>
+                <button class="secondary" onclick="window.print()">
+                    Print Report
+                </button>
+            </div>
+        </div>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <input type="text" id="search"
+                       placeholder="Search by name or USN..."
+                       aria-label="Search students">
+
+                <select id="semesterFilter" aria-label="Semester">
+                    <option value="all">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+                <select id="statusFilter" aria-label="Attendance status">
+                    <option value="all">All Students</option>
+                    <option value="good">75% and Above</option>
+                    <option value="low">Below 75%</option>
+                    <option value="none">No Records</option>
+                </select>
+
+            </div>
+
+        </section>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h1 id="totalStudents">0</h1>
+            </div>
+
+            <div class="stat-card green">
+                <p>Overall Attendance</p>
+                <h1 id="averageAttendance">N/A</h1>
+            </div>
+
+            <div class="stat-card purple">
+                <p>75% and Above</p>
+                <h1 id="goodAttendance">0</h1>
+            </div>
+
+            <div class="stat-card red">
+                <p>Low Attendance</p>
+                <h1 id="lowAttendance">0</h1>
+            </div>
+
+        </div>
+
+        <div class="charts">
+
+            <section class="panel">
+
+                <h2>Overall Attendance</h2>
+                <p class="muted">Present and absent records</p>
+
+                <div class="donut" id="donut">
+                    <div class="donut-center">
+                        <strong id="donutPercentage">N/A</strong>
+                        <span>Present</span>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span class="present-text">
+                        Present: <b id="totalPresent">0</b>
+                    </span>
+
+                    <span class="absent-text">
+                        Absent: <b id="totalAbsent">0</b>
+                    </span>
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Daily Attendance Trend</h2>
+                <p class="muted">Latest 7 recorded dates</p>
+
+                <div id="barChart" class="bar-chart"></div>
+
+                <p id="chartDetails" class="muted" role="status">
+                    Select a bar to view details.
+                </p>
+
+            </section>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Attendance Shortage Alerts</h2>
+            <p class="muted">Students with attendance below 75%</p>
+
+            <div id="shortageList"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Detailed Student Report</h2>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>USN</th>
+                            <th>Semester</th>
+                            <th>Total Days</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportList"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="report.js"></script>
+
+</body>
+</html>
