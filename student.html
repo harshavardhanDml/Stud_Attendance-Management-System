@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendify - Student Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+
+<body class="student-page">
+
+    <aside class="sidebar">
+        <h2>Attendify</h2>
+        <p>Attendance Management</p>
+
+        <a href="index.html">Dashboard</a>
+        <a href="student.html" class="active">Students</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="report.html">Reports</a>
+    </aside>
+
+    <main class="dashboard">
+
+        <div class="page-heading">
+            <div>
+                <h1>Student Management</h1>
+                <p>Manage and organize student records.</p>
+            </div>
+
+            <button onclick="openForm()">
+                + Add Student
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h1 id="totalStudents">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <p>Active Semesters</p>
+                <h1 id="totalSemesters">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <p>Matching Students</p>
+                <h1 id="matchingStudents">0</h1>
+            </div>
+        </div>
+
+        <section id="formBox" class="panel" hidden>
+
+            <h2 id="formTitle">Register Student</h2>
+
+            <form id="studentForm">
+
+                <label for="name">Student Name</label>
+                <input type="text" id="name"
+                       placeholder="Enter full name" required>
+
+                <label for="usn">USN</label>
+                <input type="text" id="usn"
+                       placeholder="Enter USN" required>
+
+                <label for="semester">Semester</label>
+
+                <select id="semester" required>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+                <button type="submit">Save Student</button>
+
+                <button type="button" class="secondary"
+                        onclick="closeForm()">
+                    Cancel
+                </button>
+
+            </form>
+
+        </section>
+
+        <p id="message" role="status"></p>
+
+        <section class="panel">
+
+            <h2>Registered Students</h2>
+
+            <div class="toolbar">
+
+                <input type="text" id="search"
+                       placeholder="Search by name or USN..."
+                       aria-label="Search students">
+
+                <select id="filter"
+                        aria-label="Filter by semester">
+                    <option value="all">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>USN</th>
+                            <th>Semester</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="student.js"></script>
+
+</body>
+</html>
