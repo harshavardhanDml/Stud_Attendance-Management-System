@@ -108,10 +108,10 @@ development using Git and GitHub.
 | Member | Responsibility | Branch |
 |--------|----------------|--------|
 | Harshavardhan (Team Head) | Dashboard and project integration | feature/home, feature/dashboard |
-| Member 2 | Student Management | feature/branch |
-| Member 3 | Attendance Management | feature/attendance |
-| Member 4 | Reports and Analytics | feature/report |
-| Member 5 | Final UI improvements | Planned |
+| Guru | Student Management | feature/branch |
+| Gurunath sm | Attendance Management | feature/attendance |
+| Gurushantling | Reports and Analytics | feature/report |
+| Haseena Gour | Final UI improvements | Planned |
 
 ## Git and GitHub Workflow
 
