@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendify - Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="attendance.css">
+</head>
+
+<body class="attendance-page">
+
+    <aside class="sidebar">
+        <h2>Attendify</h2>
+        <p>Attendance Management</p>
+
+        <a href="index.html">Dashboard</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html" class="active">Attendance</a>
+        <a href="report.html">Reports</a>
+    </aside>
+
+    <main class="dashboard">
+
+        <div class="page-heading">
+            <div>
+                <h1>Attendance Management</h1>
+                <p>Record and manage daily student attendance.</p>
+            </div>
+
+            <input type="date" id="date" aria-label="Attendance date" required>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h1 id="totalStudents">0</h1>
+            </div>
+
+            <div class="stat-card present-card">
+                <p>Present</p>
+                <h1 id="presentCount">0</h1>
+            </div>
+
+            <div class="stat-card absent-card">
+                <p>Absent</p>
+                <h1 id="absentCount">0</h1>
+            </div>
+
+            <div class="stat-card pending-card">
+                <p>Not Marked</p>
+                <h1 id="pendingCount">0</h1>
+            </div>
+
+        </div>
+
+        <section class="panel progress-panel">
+
+            <div class="progress-heading">
+                <h3>Attendance Progress</h3>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <p id="progressDetails">No students registered.</p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Daily Attendance</h2>
+
+            <div class="toolbar">
+
+                <input type="text" id="search"
+                       placeholder="Search by name or USN..."
+                       aria-label="Search students">
+
+                <select id="filter" aria-label="Filter semester">
+                    <option value="all">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+            </div>
+
+            <div class="bulk-actions">
+
+                <button class="bulk-present"
+                        onclick="markAll('Present')">
+                    Mark Visible Present
+                </button>
+
+                <button class="bulk-absent"
+                        onclick="markAll('Absent')">
+                    Mark Visible Absent
+                </button>
+
+                <button class="reset-btn"
+                        onclick="resetAttendance()">
+                    Reset Unsaved Changes
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>USN</th>
+                            <th>Semester</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceList"></tbody>
+                </table>
+
+            </div>
+
+            <div class="save-section">
+
+                <p id="message" role="status"></p>
+
+                <button id="saveBtn" class="save-btn"
+                        onclick="saveAttendance()">
+                    Save Attendance
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="attendance.js"></script>
+
+</body>
+</html>
