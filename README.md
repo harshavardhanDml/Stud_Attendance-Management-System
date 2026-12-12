@@ -105,13 +105,15 @@ development using Git and GitHub.
 
 ## Team Members and Contributions
 
-| Member | Responsibility | Branch |
-|--------|----------------|--------|
-| Harshavardhan (Team Head) | Dashboard and project integration | feature/home, feature/dashboard |
-| Member 2 | Student Management | feature/branch |
-| Member 3 | Attendance Management | feature/attendance |
-| Member 4 | Reports and Analytics | feature/report |
-| Member 5 | Final UI improvements | Planned |
+## Team Members and Contributions
+
+| Member Name | Contribution | Branch |
+|-------------|--------------|--------|
+| Harshavardhan (Team Head) | Home, Dashboard and Project Integration | feature/home, feature/dashboard |
+| Guru | Student Management | feature/branch |
+| Gurunath SM | Attendance Management | feature/attendance |
+| Gurushantling | Reports and Analytics | feature/report |
+| Haseena Gour | UI Enhancement, Dark Mode and Responsive Design | feature/ui-enhancement |
 
 ## Git and GitHub Workflow
 
