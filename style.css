@@ -1,0 +1,227 @@
+
+/* Attendify - UI Enhancement */
+/* Common stylesheet */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Smooth transitions */
+
+button, a, input, select {
+    transition: all 0.25s ease;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+/* Sidebar animation */
+
+.sidebar a:hover {
+    transform: translateX(4px);
+}
+
+/* Input focus */
+
+input:focus, select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}
+
+/* Text selection */
+
+::selection {
+    background: #4f46e5;
+    color: white;
+}
+
+/* Responsive images */
+
+img {
+    max-width: 100%;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Theme Toggle Button */
+
+#themeToggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 12px 20px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    cursor: pointer;
+}
+
+/* Dark Mode */
+
+body.dark-mode {
+    color-scheme: dark;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.dark-mode .sidebar {
+    background: #111827;
+}
+
+.dark-mode .main-content,
+.dark-mode main {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.dark-mode .card,
+.dark-mode .stat-card,
+.dark-mode .panel,
+.dark-mode .table-container {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3 {
+    color: #f1f5f9;
+}
+
+.dark-mode table,
+.dark-mode th,
+.dark-mode td {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+.dark-mode #themeToggle {
+    background: #f59e0b;
+    color: #111827;
+}
+
+@media print {
+    #themeToggle {
+        display: none;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 10px;
+    }
+
+    main, .main-content {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .cards,
+    .stats-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card, .stat-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    input, select {
+        max-width: 100%;
+    }
+
+    #themeToggle {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
